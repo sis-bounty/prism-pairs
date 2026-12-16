@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism Pairs — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div id="brand">
+      <h1>PRISM&nbsp;PAIRS</h1>
+      <p id="sceneName">Scene 1 · Desert Caravan</p>
+    </div>
+    <div id="counterBox" aria-live="polite">
+      <span id="counterNum">8</span>
+      <span id="counterLabel">differences<br>left</span>
+      <div id="pips"></div>
+    </div>
+    <div id="stats">
+      <div class="stat"><label>TIME</label><strong id="timer">3:30</strong></div>
+      <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="stat"><label>COMBO</label><strong id="combo">×1</strong></div>
+      <div class="stat"><label>HINTS</label><strong id="hints">●●●</strong></div>
+    </div>
+    <nav id="buttons">
+      <button id="hintBtn" type="button">💡 Hint <kbd>H</kbd></button>
+      <button id="zoomBtn" type="button">🔍 Zoom <kbd>Z</kbd></button>
+      <button id="restartBtn" type="button">↻ Restart <kbd>R</kbd></button>
+      <button id="soundBtn" type="button">♪ Sound <kbd>M</kbd></button>
+    </nav>
+  </header>
+
+  <section id="stage">
+    <figure class="panelWrap">
+      <figcaption>ORIGINAL</figcaption>
+      <canvas id="left" width="560" height="420"></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">VS</div>
+    <figure class="panelWrap">
+      <figcaption>TWIN</figcaption>
+      <canvas id="right" width="560" height="420"></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlayCard">
+        <h2 id="overlayTitle">Scene complete!</h2>
+        <p id="overlayStars">★★★</p>
+        <p id="overlayText"></p>
+        <button id="overlayBtn" type="button">Next scene →</button>
+      </div>
+    </div>
+    <canvas id="confetti" width="1180" height="470"></canvas>
+  </section>
+
+  <footer id="foot">
+    <div id="sceneDots" role="tablist" aria-label="Scenes"></div>
+    <p id="help">Click a changed spot on either picture · wrong click −5s · arrow keys move the ring, <kbd>A</kbd>/<kbd>D</kbd> switch picture, <kbd>Enter</kbd> marks · <kbd>1</kbd>–<kbd>0</kbd> jump to a scene</p>
+    <p id="message" aria-live="polite">Find all 8 differences before the clock runs out!</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
